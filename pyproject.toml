@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claudehive"
+version = "0.1.0"
+description = "Orchestrer plusieurs instances Claude Code pour automatiser le travail sur un projet"
+requires-python = ">=3.11"
+dependencies = [
+    "claude-agent-sdk>=0.1",
+    "filelock>=3.12",
+    "typer>=0.12",
+    "rich>=13",
+    "networkx>=3.3",
+]
+
+[project.scripts]
+claudehive = "claudehive.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["claudehive*"]
